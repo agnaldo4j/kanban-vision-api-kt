@@ -233,6 +233,12 @@ dependencies {
                     "1.7.15.1 é a menor versão não vulnerável disponível",
             )
         }
+        implementation("com.google.guava:guava:33.7.2-jre") {
+            because(
+                "GHSA-xxph-c9ww-hj94 (CVSS 8.2): jwks-rsa 0.24.1 (via ktor-server-auth-jwt) puxa 33.6.0-jre; " +
+                    "fix em 33.7.2 — remover quando o jwks-rsa puxar >= 33.7.2",
+            )
+        }
     }
 
     // Lettuce (rate limit distribuído, GAP-BZ/ADR-0041) é compilada contra Netty 4.1.x e puxa módulos
