@@ -439,7 +439,7 @@ Adicione em cada módulo que vai usar property tests:
 
 ```kotlin
 // <modulo>/build.gradle.kts — em cada módulo que usa property tests
-testImplementation("io.kotest:kotest-property:6.2.5")
+testImplementation("io.kotest:kotest-property:6.2.7")
 testImplementation("io.kotest:kotest-assertions-core:6.2.5")  // shouldBe, shouldThrow, isLeft(), isRight()
 ```
 
