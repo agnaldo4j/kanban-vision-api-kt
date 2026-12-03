@@ -36,8 +36,8 @@ internal class VersoesDoBuild {
             Componente("Ktor", de("io.ktor:ktor-server-core-jvm"), slugDeBadge = "ktor"),
             Componente("Koin", de("io.insert-koin:koin-core"), slugDeBadge = "koin"),
             Componente("HikariCP", de("com.zaxxer:HikariCP")),
-            Componente("Flyway", de("org.flywaydb:flyway-core")),
-            Componente("org.postgresql:postgresql", de("org.postgresql:postgresql")),
+            Componente("Flyway", de("org.flywaydb:flyway-core"), slugDeBadge = "flyway"),
+            Componente("org.postgresql:postgresql", de("org.postgresql:postgresql"), slugDeBadge = "pgjdbc"),
             Componente("Arrow-kt", de("io.arrow-kt:arrow-core"), slugDeBadge = "arrow-kt"),
             Componente("JUnit Jupiter", de("org.junit.jupiter:junit-jupiter-api")),
             Componente("MockK", de("io.mockk:mockk")),
@@ -68,6 +68,12 @@ internal class VersoesDoBuild {
             Componente("google/osv-scanner-action@", versaoDaActionDeSca()),
             Componente("KtLint", versaoDoKtLint()),
             Componente("Gradle", versaoDoWrapper(), slugDeBadge = "gradle"),
+            Componente(
+                "Exposed",
+                versaoNomeada("sql_persistence/build.gradle.kts", "exposedVersion"),
+                slugDeBadge = "exposed",
+                noEspelho = false,
+            ),
         )
 
     /**
