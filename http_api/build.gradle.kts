@@ -233,7 +233,7 @@ dependencies {
                     "1.7.15.1 é a menor versão não vulnerável disponível",
             )
         }
-        implementation("com.google.guava:guava:33.7.2-jre") {
+        implementation("com.google.guava:guava:33.8.0-jre") {
             because(
                 "GHSA-xxph-c9ww-hj94 (CVSS 8.2): jwks-rsa 0.24.1 (via ktor-server-auth-jwt) puxa 33.6.0-jre; " +
                     "fix em 33.7.2 — remover quando o jwks-rsa puxar >= 33.7.2",
@@ -336,10 +336,10 @@ dependencies {
     testImplementation("io.ktor:ktor-server-test-host-jvm:3.6.1")
     testImplementation("io.ktor:ktor-client-content-negotiation-jvm:3.6.1")
     testImplementation("io.insert-koin:koin-test-junit5:4.2.2")
-    testImplementation("org.jetbrains.kotlin:kotlin-test:2.4.21")
+    testImplementation("org.jetbrains.kotlin:kotlin-test:2.5.0")
     testImplementation("org.junit.jupiter:junit-jupiter-api:6.1.3")
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:6.1.3")
-    testImplementation("io.mockk:mockk:1.14.12")
+    testImplementation("io.mockk:mockk:1.14.13")
     testImplementation("com.h2database:h2:2.5.252")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0")
     // ADR-0031: InMemorySpanExporter para o teste de integração de exportação de spans
