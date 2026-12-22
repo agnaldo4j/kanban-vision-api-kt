@@ -227,8 +227,8 @@ registry. É o bridge perfeito para este stack.
 ```kotlin
 // http_api/build.gradle.kts
 implementation("io.ktor:ktor-server-metrics-micrometer-jvm:3.6.1")
-implementation("io.micrometer:micrometer-registry-prometheus:1.18.0")
-implementation("io.micrometer:micrometer-core:1.18.0")
+implementation("io.micrometer:micrometer-registry-prometheus:1.18.1")
+implementation("io.micrometer:micrometer-core:1.18.1")
 ```
 
 ### Plugin de Métricas no Ktor

@@ -223,17 +223,17 @@ dependencies {
     constraints {
         // Transitivas de java-jwt/ktor-openapi com CVE conhecida — gate de SCA (ADR-0025).
         // Remover cada constraint quando a dependência direta passar a puxar versão >= fix.
-        implementation("com.fasterxml.jackson.core:jackson-databind:2.23.0") {
+        implementation("com.fasterxml.jackson.core:jackson-databind:2.23.1") {
             because("GHSA-j3rv-43j4-c7qm, GHSA-rmj7-2vxq-3g9f e outras corrigidas em 2.21.4")
         }
-        implementation("org.mozilla:rhino:1.9.2") {
+        implementation("org.mozilla:rhino:1.9.3") {
             because(
                 "GHSA-3w8q-xq97-5j7x: ranges afetados [0,1.7.14.1), [1.7.15,1.7.15.1) e [1.8.0,1.8.1); " +
                     "1.7.14.1 não foi publicada no Maven Central e 1.7.15/1.8.0 são vulneráveis — " +
                     "1.7.15.1 é a menor versão não vulnerável disponível",
             )
         }
-        implementation("com.google.guava:guava:33.7.2-jre") {
+        implementation("com.google.guava:guava:33.8.0-jre") {
             because(
                 "GHSA-xxph-c9ww-hj94 (CVSS 8.2): jwks-rsa 0.24.1 (via ktor-server-auth-jwt) puxa 33.6.0-jre; " +
                     "fix em 33.7.2 — remover quando o jwks-rsa puxar >= 33.7.2",
@@ -249,7 +249,7 @@ dependencies {
     // 4.2.15 → 4.2.16: lote de CVEs em netty-codec-http/http2/compression (GHSA-558v/4mp9/6cqp/6jqx/gcjf/
     // jppx/mvh2/q4f6/c69g, High/Medium), fix 4.2.16.Final. Não introduzido por nenhum PR — bump transitivo
     // do OSV; bump quando o Ktor puxar >= 4.2.16 nativamente.
-    implementation(platform("io.netty:netty-bom:4.2.21.Final"))
+    implementation(platform("io.netty:netty-bom:4.2.22.Final"))
 
     // logstash-logback-encoder 9.0 migrou para Jackson 3.x (coordenadas `tools.jackson`, distintas do
     // Jackson 2.x `com.fasterxml.jackson` pinado acima) e puxa a família em 3.1.4 — vulnerável a
@@ -257,7 +257,7 @@ dependencies {
     // TODA a família tools.jackson (core/databind/module-kotlin) numa linha, evitando drift
     // módulo-a-módulo (mesmo idioma do netty-bom acima). Remover quando logstash-logback-encoder puxar
     // >= 3.1.5 nativamente — o 9.0 declara tools.jackson 3.0.1, então o pin continua necessário aqui.
-    implementation(platform("tools.jackson:jackson-bom:3.3.0"))
+    implementation(platform("tools.jackson:jackson-bom:3.3.1"))
 
     implementation(project(":domain-common"))
     implementation(project(":domain-kanban"))
@@ -269,13 +269,13 @@ dependencies {
     // O jackson-bom precisa ser repetido aqui: `migrationRuntime` é uma configuração própria e NÃO
     // herda o `platform` do `implementation`, então o logstash-logback-encoder abaixo puxaria a família
     // tools.jackson 3.1.4 (CVE GHSA-5gvw-p9qm-jgwh) de volta ao SBOM do binário de migração.
-    migrationRuntime(platform("tools.jackson:jackson-bom:3.3.0"))
+    migrationRuntime(platform("tools.jackson:jackson-bom:3.3.1"))
     migrationRuntime(project(":sql_persistence"))
-    migrationRuntime("ch.qos.logback:logback-classic:1.6.8")
+    migrationRuntime("ch.qos.logback:logback-classic:1.6.10")
     migrationRuntime("net.logstash.logback:logstash-logback-encoder:9.0")
     migrationRuntime("io.opentelemetry.instrumentation:opentelemetry-logback-mdc-1.0:2.34.0-alpha")
 
-    implementation("io.arrow-kt:arrow-core:2.3.0.1")
+    implementation("io.arrow-kt:arrow-core:2.4.0")
 
     implementation("io.ktor:ktor-server-core-jvm:3.6.1")
     implementation("io.ktor:ktor-server-netty-jvm:3.6.1")
@@ -302,7 +302,7 @@ dependencies {
     implementation("io.github.resilience4j:resilience4j-kotlin:2.4.0")
     implementation("io.ktor:ktor-server-cors-jvm:3.6.1")
     implementation("io.ktor:ktor-server-metrics-micrometer-jvm:3.6.1")
-    implementation("io.micrometer:micrometer-registry-prometheus:1.18.0")
+    implementation("io.micrometer:micrometer-registry-prometheus:1.18.1")
 
     // `opentelemetry-api-incubator` é ALPHA, então não está no `opentelemetry-bom` estável e nenhuma
     // coordenada daqui o nomeia: ele entra transitivo pelo `opentelemetry-instrumentation-api`, que o
@@ -311,6 +311,10 @@ dependencies {
     // `io.opentelemetry.api.internal.ConfigUtil`, que o 1.67.0 não tem mais → `NoClassDefFoundError`
     // ao construir o SDK, em produção e não só no teste. O BOM alpha alinha a família numa linha
     // (mesmo idioma do netty-bom/jackson-bom acima); pin por-artefato esqueceria o próximo.
+    // O core NÃO sobe sozinho: a versão do core é a que a instrumentação mais nova foi compilada contra.
+    // Medido no Dependabot #440: core 1.69.1 + instrumentação 2.34.0 → `NoSuchMethodError` em
+    // `ConfigProvider.getInstrumentationConfig` ao montar o Instrumenter do Ktor; com o incubator em
+    // 1.68.0-alpha e o core em 1.69.1 → `AbstractMethodError`. Suba core + BOM + instrumentação juntos.
     implementation(platform("io.opentelemetry:opentelemetry-bom-alpha:1.68.0-alpha"))
 
     // OpenTelemetry API — spans manuais somente em http_api
@@ -328,7 +332,7 @@ dependencies {
     // Referenciada só pelo logback*.xml — runtime only.
     runtimeOnly("io.opentelemetry.instrumentation:opentelemetry-logback-mdc-1.0:2.34.0-alpha")
 
-    implementation("ch.qos.logback:logback-classic:1.6.8")
+    implementation("ch.qos.logback:logback-classic:1.6.10")
     implementation("net.logstash.logback:logstash-logback-encoder:9.0")
     // janino removido: existia só para o <if> condicional do logback.xml,
     // suporte que o logback 1.5.x eliminou (seleção agora via <include>).
@@ -336,10 +340,10 @@ dependencies {
     testImplementation("io.ktor:ktor-server-test-host-jvm:3.6.1")
     testImplementation("io.ktor:ktor-client-content-negotiation-jvm:3.6.1")
     testImplementation("io.insert-koin:koin-test-junit5:4.2.2")
-    testImplementation("org.jetbrains.kotlin:kotlin-test:2.4.21")
+    testImplementation("org.jetbrains.kotlin:kotlin-test:2.5.0")
     testImplementation("org.junit.jupiter:junit-jupiter-api:6.1.3")
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:6.1.3")
-    testImplementation("io.mockk:mockk:1.14.12")
+    testImplementation("io.mockk:mockk:1.14.13")
     testImplementation("com.h2database:h2:2.5.252")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0")
     // ADR-0031: InMemorySpanExporter para o teste de integração de exportação de spans
