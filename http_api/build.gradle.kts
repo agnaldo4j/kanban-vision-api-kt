@@ -311,16 +311,20 @@ dependencies {
     // `io.opentelemetry.api.internal.ConfigUtil`, que o 1.67.0 não tem mais → `NoClassDefFoundError`
     // ao construir o SDK, em produção e não só no teste. O BOM alpha alinha a família numa linha
     // (mesmo idioma do netty-bom/jackson-bom acima); pin por-artefato esqueceria o próximo.
-    implementation(platform("io.opentelemetry:opentelemetry-bom-alpha:1.69.1-alpha"))
+    // O core NÃO sobe sozinho: a versão do core é a que a instrumentação mais nova foi compilada contra.
+    // Medido no Dependabot #440: core 1.69.1 + instrumentação 2.34.0 → `NoSuchMethodError` em
+    // `ConfigProvider.getInstrumentationConfig` ao montar o Instrumenter do Ktor; com o incubator em
+    // 1.68.0-alpha e o core em 1.69.1 → `AbstractMethodError`. Suba core + BOM + instrumentação juntos.
+    implementation(platform("io.opentelemetry:opentelemetry-bom-alpha:1.68.0-alpha"))
 
     // OpenTelemetry API — spans manuais somente em http_api
-    implementation("io.opentelemetry:opentelemetry-api:1.69.1")
+    implementation("io.opentelemetry:opentelemetry-api:1.68.0")
     // Kotlin coroutines extension: asContextElement() propagates OTel context across thread hops
-    implementation("io.opentelemetry:opentelemetry-extension-kotlin:1.69.1")
+    implementation("io.opentelemetry:opentelemetry-extension-kotlin:1.68.0")
     // ADR-0031: traces em build time (sem javaagent) — SDK autoconfigure lê as envs OTEL_*;
     // instrumentações de biblioteca na linha 2.32.0(-alpha), alinhada ao SDK/API 1.67.0.
-    implementation("io.opentelemetry:opentelemetry-sdk-extension-autoconfigure:1.69.1")
-    implementation("io.opentelemetry:opentelemetry-exporter-otlp:1.69.1")
+    implementation("io.opentelemetry:opentelemetry-sdk-extension-autoconfigure:1.68.0")
+    implementation("io.opentelemetry:opentelemetry-exporter-otlp:1.68.0")
     implementation("io.opentelemetry.instrumentation:opentelemetry-ktor-3.0:2.34.0-alpha")
     // implementation (não runtimeOnly): OpenTelemetryDriver.install() é chamado em código —
     // o driver nasce com noop() e não lê o GlobalOpenTelemetry.
@@ -343,7 +347,7 @@ dependencies {
     testImplementation("com.h2database:h2:2.5.252")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0")
     // ADR-0031: InMemorySpanExporter para o teste de integração de exportação de spans
-    testImplementation("io.opentelemetry:opentelemetry-sdk-testing:1.69.1")
+    testImplementation("io.opentelemetry:opentelemetry-sdk-testing:1.68.0")
     testImplementation("io.kotest:kotest-property:6.2.7")
     // Pact JVM 4.6.17 — compatível com JUnit Jupiter 6.0.3 (GAP-K / ADR-0011)
     testImplementation("au.com.dius.pact.consumer:junit5:4.7.7")

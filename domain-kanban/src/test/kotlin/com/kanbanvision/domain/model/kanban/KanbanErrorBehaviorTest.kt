@@ -18,4 +18,20 @@ class KanbanErrorBehaviorTest {
         assertEquals("s-1", step.id)
         assertEquals("o-1", org.id)
     }
+
+    @Test
+    fun `given each guard violation variant when created then the identifiers it names are preserved`() {
+        val duplicate = KanbanError.DuplicateStepName(name = "Dev")
+        val cannotExecute = KanbanError.WorkerCannotExecuteStep(workerId = "w-1", stepId = "s-1")
+        val alreadyAssigned = KanbanError.WorkerAlreadyAssigned(workerId = "w-2")
+        val notInProgress = KanbanError.CardNotInProgress(cardId = "c-1")
+        val notBlocked = KanbanError.CardNotBlocked(cardId = "c-2")
+
+        assertEquals("Dev", duplicate.name)
+        assertEquals("w-1", cannotExecute.workerId)
+        assertEquals("s-1", cannotExecute.stepId)
+        assertEquals("w-2", alreadyAssigned.workerId)
+        assertEquals("c-1", notInProgress.cardId)
+        assertEquals("c-2", notBlocked.cardId)
+    }
 }
