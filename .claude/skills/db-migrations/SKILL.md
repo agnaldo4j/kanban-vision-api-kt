@@ -101,9 +101,9 @@ automaticamente no JAR de recursos do módulo.
 ```kotlin
 dependencies {
     // Flyway core (API e runner)
-    implementation("org.flywaydb:flyway-core:13.13.0")
+    implementation("org.flywaydb:flyway-core:13.15.0")
     // PostgreSQL support — obrigatório a partir do Flyway 10
-    runtimeOnly("org.flywaydb:flyway-database-postgresql:13.13.0")
+    runtimeOnly("org.flywaydb:flyway-database-postgresql:13.15.0")
 
     // manter HikariCP e postgres driver já existentes
     implementation("com.zaxxer:HikariCP:7.1.0")

@@ -10,13 +10,13 @@
 | Serialization | kotlinx.serialization |
 | DI | Koin 4.2.2 |
 | JDBC | Raw JDBC + HikariCP 7.1.0 |
-| DB Migrations | Flyway 13.13.0 |
+| DB Migrations | Flyway 13.15.0 |
 | Production DB | PostgreSQL (JDBC driver `org.postgresql:postgresql` 42.7.15) |
 | Test DB | Embedded PostgreSQL (zonky) |
 | Metrics | Micrometer + Prometheus (`/metrics`) |
 | Logging | SLF4J + Logback + logstash-logback-encoder (JSON via `LOG_FORMAT=json`) |
-| Functional types | Arrow-kt 2.3.0.1 (Either, Raise, zipOrAccumulate) |
-| Testing | JUnit Jupiter 6.1.3 + MockK 1.14.12 |
+| Functional types | Arrow-kt 2.4.0 (Either, Raise, zipOrAccumulate) |
+| Testing | JUnit Jupiter 6.1.3 + MockK 1.14.13 |
 | Mutation testing | PITest core 1.25.3 / Gradle plugin 1.19.0 (STRONGER; gates: `domain-common` 90% · `domain-kanban` 78% · `domain-simulation` 73% · `usecases` 55% · `sql_persistence` 65% · `http_api` 45% (plugins/adapters/events)) |
 | OpenAPI | ktor-openapi 5.7.0 + ktor-swagger-ui 5.7.0 |
 | Static analysis | Detekt 2.0.0-alpha.6 (`dev.detekt` — ADR-0024; jvmTarget follows the toolchain) |
@@ -29,8 +29,8 @@
 | Containerisation | Docker multi-stage: GraalVM **Native Image** (binários app + migração — ADR-0032) sobre Oracle Linux 9 slim + docker-compose. Dev/testes seguem JVM (`buildFatJar` disponível) |
 | Kubernetes | Manifests in `k8s/` (Namespace, ConfigMap, Deployment, Service, Ingress, HPA, PDB) |
 | Observability | Prometheus 2.54 + Grafana 11.3 + OTel SDK/instrumentação de biblioteca 2.34.0 (API 1.68.0, sem javaagent — ADR-0031) |
-| Java | Java 25 LTS (Gradle 9.9.2 wrapper; Foojay resolver auto-provisions toolchain) |
-| Kotlin | 2.4.21 |
+| Java | Java 25 LTS (Gradle 9.9.4 wrapper; Foojay resolver auto-provisions toolchain) |
+| Kotlin | 2.5.0 |
 
 ## CI/CD — GitHub Actions (`.github/workflows/ci.yml`)
 
